@@ -339,6 +339,7 @@ bool Anvil::WindowXcb::init_connection()
 
     if (m_connection_ptr == nullptr)
     {
+    	result = false;
         goto end;
     }
 
