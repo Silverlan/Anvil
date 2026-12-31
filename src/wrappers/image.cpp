@@ -2500,7 +2500,7 @@ void Anvil::Image::upload_mipmaps(const std::vector<MipmapRawData>* in_mipmaps_p
         std::vector<VkDeviceSize> mip_data_offsets;
 
         VkDeviceSize          current_mip_offset = 0;
-        std::unique_ptr<char> merged_mip_storage(new char[static_cast<uint32_t>(total_raw_mips_size)]);
+    	std::unique_ptr<char[]> merged_mip_storage(new char[static_cast<size_t>(total_raw_mips_size)]);
 
         /* NOTE: The memcpy() call, as well as the way we implement copy op calls below, assume
          *       POT resolution of the base mipmap
